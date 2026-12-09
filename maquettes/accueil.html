@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BWT — Beninese Women In Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — TOKENS
+    ============================================================ */
+    :root {
+      /* Brand */
+      --rose-50:  #FFF1F4;
+      --rose-100: #FFD6DE;
+      --rose-200: #FFB3C2;
+      --rose-400: #FC8FA5;
+      --rose-500: #FA7894;
+      --rose-600: #E55E7A;
+      --rose-700: #C44466;
+
+      /* Charcoal */
+      --charcoal-50:  #F5F5F3;
+      --charcoal-100: #E8E8E4;
+      --charcoal-200: #CDCDC6;
+      --charcoal-400: #7A7970;
+      --charcoal-600: #4F4E46;
+      --charcoal-800: #34332D;
+      --charcoal-900: #1E1E18;
+
+      /* Neutrals */
+      --neutral-0:   #FFFFFF;
+      --neutral-50:  #FAFAF9;
+      --neutral-100: #F4F4F2;
+      --neutral-200: #EAEAE7;
+      --neutral-300: #D4D4CF;
+
+      /* Semantic */
+      --success-50:  #ECFDF4;
+      --success-500: #22C55E;
+      --success-600: #16A34A;
+      --success-700: #15803D;
+      --warning-50:  #FFFBEB;
+      --warning-500: #F59E0B;
+      --error-50:    #FEF2F2;
+      --error-500:   #EF4444;
+
+      /* Typography */
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body:    'Inter', sans-serif;
+
+      /* Spacing */
+      --space-1:  4px;
+      --space-2:  8px;
+      --space-3:  12px;
+      --space-4:  16px;
+      --space-5:  20px;
+      --space-6:  24px;
+      --space-8:  32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-20: 80px;
+      --space-24: 96px;
+
+      /* Radius */
+      --radius-sm:   4px;
+      --radius-md:   8px;
+      --radius-lg:   12px;
+      --radius-xl:   16px;
+      --radius-2xl:  24px;
+      --radius-full: 9999px;
+
+      /* Shadows */
+      --shadow-1: 0 1px 3px 0 rgba(52,51,45,.06), 0 1px 2px -1px rgba(52,51,45,.04);
+      --shadow-2: 0 4px 12px 0 rgba(52,51,45,.08), 0 2px 4px -2px rgba(52,51,45,.04);
+      --shadow-3: 0 16px 40px 0 rgba(52,51,45,.12), 0 4px 12px -4px rgba(52,51,45,.08);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--charcoal-800);
+      background: var(--neutral-50);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ============================================================
+       TYPOGRAPHY SCALE
+    ============================================================ */
+    .display-2xl {
+      font-family: var(--font-display);
+      font-size: 56px; line-height: 1.07;
+      font-weight: 800; letter-spacing: -0.02em;
+    }
+    .display-xl {
+      font-family: var(--font-display);
+      font-size: 48px; line-height: 1.08;
+      font-weight: 700; letter-spacing: -0.02em;
+    }
+    .display-lg {
+      font-family: var(--font-display);
+      font-size: 36px; line-height: 1.22;
+      font-weight: 700; letter-spacing: -0.01em;
+    }
+    .h1 { font-family: var(--font-display); font-size: 32px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+    .h2 { font-family: var(--font-display); font-size: 24px; line-height: 1.33; font-weight: 600; }
+    .h3 { font-family: var(--font-display); font-size: 20px; line-height: 1.4;  font-weight: 600; }
+    .h4 { font-family: var(--font-display); font-size: 18px; line-height: 1.44; font-weight: 600; }
+    .h5 { font-family: var(--font-display); font-size: 16px; line-height: 1.5;  font-weight: 600; }
+
+    .body-lg { font-size: 18px; line-height: 1.56; font-weight: 400; }
+    .body-md { font-size: 16px; line-height: 1.5;  font-weight: 400; }
+    .body-sm { font-size: 14px; line-height: 1.43; font-weight: 400; }
+
+    .label-lg { font-size: 14px; line-height: 1.43; font-weight: 500; }
+    .label-md { font-size: 13px; line-height: 1.38; font-weight: 500; }
+    .label-sm { font-size: 12px; line-height: 1.33; font-weight: 500; }
+    .overline  { font-size: 11px; line-height: 1.27; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .caption   { font-size: 12px; line-height: 1.33; font-weight: 400; }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-12);
+    }
+    .container--narrow { max-width: 720px; }
+    .container--wide   { max-width: 1280px; }
+
+    .section { padding: var(--space-20) 0; }
+    .section--lg { padding: var(--space-24) 0; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+    .flex   { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: var(--space-2); }
+    .gap-3 { gap: var(--space-3); }
+    .gap-4 { gap: var(--space-4); }
+    .gap-6 { gap: var(--space-6); }
+    .gap-8 { gap: var(--space-8); }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      font-family: var(--font-body); font-weight: 500;
+      border-radius: var(--radius-md);
+      transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+    .btn--sm  { height: 32px; padding: 0 var(--space-3); font-size: 13px; }
+    .btn--md  { height: 40px; padding: 0 var(--space-4); font-size: 14px; }
+    .btn--lg  { height: 48px; padding: 0 var(--space-5); font-size: 14px; }
+    .btn--xl  { height: 56px; padding: 0 var(--space-6); font-size: 16px; }
+
+    .btn--primary {
+      background: var(--rose-500); color: var(--neutral-0); border: 1.5px solid var(--rose-500);
+    }
+    .btn--primary:hover { background: var(--rose-600); border-color: var(--rose-600); }
+    .btn--primary:active { background: var(--rose-700); border-color: var(--rose-700); }
+
+    .btn--secondary {
+      background: transparent; color: var(--rose-600);
+      border: 1.5px solid var(--rose-500);
+    }
+    .btn--secondary:hover { background: var(--rose-50); border-color: var(--rose-600); }
+
+    .btn--ghost {
+      background: transparent; color: var(--charcoal-800); border: 1.5px solid transparent;
+    }
+    .btn--ghost:hover { background: var(--neutral-100); }
+
+    .btn--dark {
+      background: var(--charcoal-800); color: var(--neutral-0); border: 1.5px solid var(--charcoal-800);
+    }
+    .btn--dark:hover { background: var(--charcoal-900); border-color: var(--charcoal-900); }
+
+    /* ============================================================
+       BADGES
+    ============================================================ */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: var(--radius-full);
+      font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap;
+    }
+    .badge--emploi     { background: #EDE9FE; color: #5B21B6; }
+    .badge--stage      { background: #E0F2FE; color: #0369A1; }
+    .badge--formation  { background: #ECFDF5; color: #065F46; }
+    .badge--bourse     { background: #FEF9C3; color: #713F12; }
+    .badge--concours   { background: var(--rose-50); color: var(--rose-700); }
+    .badge--disponible { background: var(--success-50); color: var(--success-700); }
+    .badge--membre     { background: var(--rose-50); color: var(--rose-700); }
+    .badge--online     { background: #E0F2FE; color: #0369A1; }
+    .badge--presentiel { background: #ECFDF5; color: #065F46; }
+
+    /* ============================================================
+       CARDS
+    ============================================================ */
+    .card {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-1);
+      transition: box-shadow 200ms ease, border-color 200ms ease, transform 200ms ease;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-2);
+      border-color: var(--rose-200);
+    }
+    .card--clickable { cursor: pointer; }
+    .card--clickable:hover { transform: translateY(-2px); }
+
+    /* ============================================================
+       AVATAR
+    ============================================================ */
+    .avatar {
+      border-radius: var(--radius-full);
+      object-fit: cover; flex-shrink: 0;
+      background: var(--rose-100);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700;
+      color: var(--rose-600);
+      overflow: hidden;
+    }
+    .avatar--sm  { width: 32px;  height: 32px;  font-size: 13px; }
+    .avatar--md  { width: 48px;  height: 48px;  font-size: 18px; }
+    .avatar--lg  { width: 80px;  height: 80px;  font-size: 28px; }
+    .avatar--xl  { width: 120px; height: 120px; font-size: 40px; }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      height: 64px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--neutral-200);
+    }
+    .header__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100%;
+    }
+    .header__logo {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 800;
+      color: var(--charcoal-900);
+      letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 2px;
+    }
+    .header__logo-dot { color: var(--rose-500); }
+    .header__nav { display: flex; align-items: center; gap: var(--space-2); }
+    .header__nav-link {
+      font-size: 14px; font-weight: 500; color: var(--charcoal-600);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      transition: color 150ms, background 150ms;
+    }
+    .header__nav-link:hover { color: var(--charcoal-900); background: var(--neutral-100); }
+    .header__nav-link--dropdown { display: flex; align-items: center; gap: 4px; }
+    .header__nav-link--dropdown::after { content: '▾'; font-size: 10px; }
+    .header__actions { display: flex; align-items: center; gap: var(--space-3); }
+    .header__mobile-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: var(--radius-md);
+      align-items: center; justify-content: center;
+      color: var(--charcoal-800);
+      font-size: 20px;
+    }
+    .header__mobile-toggle:hover { background: var(--neutral-100); }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed; inset: 64px 0 0 0;
+      background: var(--neutral-0);
+      z-index: 99;
+      flex-direction: column;
+      padding: var(--space-6);
+      gap: var(--space-2);
+      border-top: 1px solid var(--neutral-200);
+      overflow-y: auto;
+    }
+    .mobile-nav.is-open { display: flex; }
+    .mobile-nav__link {
+      display: block; padding: var(--space-3) var(--space-4);
+      font-size: 16px; font-weight: 500; color: var(--charcoal-800);
+      border-radius: var(--radius-md);
+    }
+    .mobile-nav__link:hover { background: var(--neutral-50); }
+    .mobile-nav__divider { height: 1px; background: var(--neutral-200); margin: var(--space-2) 0; }
+    .mobile-nav__actions { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      background: var(--neutral-0);
+      padding: var(--space-20) 0 var(--space-24);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--rose-100) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, var(--charcoal-50) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: var(--space-16);
+      align-items: center;
+      position: relative; z-index: 1;
+    }
+    .hero__eyebrow {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      background: var(--rose-50);
+      border: 1px solid var(--rose-200);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      margin-bottom: var(--space-6);
+      font-size: 12px; font-weight: 600; color: var(--rose-700);
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .hero__eyebrow-dot {
+      width: 6px; height: 6px;
+      background: var(--rose-500);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero__title { margin-bottom: var(--space-6); }
+    .hero__title-line1 { color: var(--charcoal-900); display: block; }
+    .hero__title-accent { color: var(--rose-500); display: block; }
+    .hero__subtitle {
+      font-size: 18px; line-height: 1.6; color: var(--charcoal-400);
+      max-width: 520px;
+      margin-bottom: var(--space-10);
+    }
+    .hero__actions { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+    .hero__visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: var(--space-4);
+    }
+    .hero__photo {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--rose-100);
+      aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 800;
+      font-size: 48px; color: var(--rose-300);
+    }
+    .hero__photo--tall { grid-row: span 2; }
+    .hero__photo--short { aspect-ratio: 4/3; }
+    .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Floating badge sur le hero visuel */
+    .hero__float-badge {
+      position: absolute;
+      bottom: 24px; left: -24px;
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-3);
+      display: flex; align-items: center; gap: var(--space-3);
+      min-width: 200px;
+    }
+    .hero__float-badge-icon {
+      width: 40px; height: 40px;
+      background: var(--rose-50);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .hero__float-badge-text strong {
+      display: block; font-size: 15px; font-weight: 700;
+      color: var(--charcoal-900);
+      font-family: var(--font-display);
+    }
+    .hero__float-badge-text span {
+      font-size: 12px; color: var(--charcoal-400);
+    }
+
+    /* ============================================================
+       STATS SECTION
+    ============================================================ */
+    .stats {
+      background: var(--charcoal-800);
+      padding: var(--space-12) 0;
+    }
+    .stats__inner {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+      text-align: center;
+    }
+    .stats__divider {
+      width: 1px; background: rgba(255,255,255,0.12);
+      grid-column: span 1;
+    }
+    .stats__item {}
+    .stats__number {
+      font-family: var(--font-display);
+      font-size: 48px; font-weight: 800;
+      color: var(--neutral-0);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .stats__number span { color: var(--rose-400); }
+    .stats__label {
+      font-size: 14px; color: rgba(255,255,255,0.6);
+      margin-top: var(--space-2); font-weight: 400;
+    }
+
+    /* ============================================================
+       PILLIERS
+    ============================================================ */
+    .pilliers { background: var(--neutral-50); }
+    .section-header { margin-bottom: var(--space-12); }
+    .section-header__overline {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--rose-500);
+      margin-bottom: var(--space-3);
+    }
+    .section-header__title { color: var(--charcoal-900); }
+    .section-header__subtitle {
+      font-size: 18px; color: var(--charcoal-400);
+      margin-top: var(--space-4); max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .pillier-card {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-1);
+      transition: box-shadow 200ms, border-color 200ms, transform 200ms;
+      position: relative; overflow: hidden;
+    }
+    .pillier-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--rose-500);
+      opacity: 0;
+      transition: opacity 200ms;
+    }
+    .pillier-card:hover::before { opacity: 1; }
+    .pillier-card:hover {
+      box-shadow: var(--shadow-2);
+      border-color: var(--rose-200);
+      transform: translateY(-3px);
+    }
+    .pillier-card__icon {
+      width: 56px; height: 56px;
+      background: var(--rose-50);
+      border-radius: var(--radius-lg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin-bottom: var(--space-6);
+    }
+    .pillier-card__title {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 700;
+      color: var(--charcoal-900);
+      margin-bottom: var(--space-3);
+    }
+    .pillier-card__desc {
+      font-size: 15px; color: var(--charcoal-400); line-height: 1.6;
+    }
+
+    /* ============================================================
+       MEMBRES EN VEDETTE
+    ============================================================ */
+    .membres-vedette { background: var(--neutral-0); }
+    .membres-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+
+    .membre-card {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-1);
+      transition: box-shadow 200ms, border-color 200ms, transform 200ms;
+      cursor: pointer;
+      display: flex; flex-direction: column;
+    }
+    .membre-card:hover {
+      box-shadow: var(--shadow-2);
+      border-color: var(--rose-200);
+      transform: translateY(-2px);
+    }
+    .membre-card__header { display: flex; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-5); }
+    .membre-card__avatar {
+      width: 56px; height: 56px; border-radius: var(--radius-full);
+      flex-shrink: 0; overflow: hidden;
+      background: var(--rose-100);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 20px; color: var(--rose-600);
+    }
+    .membre-card__avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .membre-card__name {
+      font-family: var(--font-display);
+      font-size: 16px; font-weight: 700; color: var(--charcoal-900);
+      margin-bottom: 2px;
+    }
+    .membre-card__title { font-size: 13px; color: var(--charcoal-400); line-height: 1.4; }
+    .membre-card__location {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 12px; color: var(--charcoal-400);
+      margin-top: 4px;
+    }
+    .membre-card__bio {
+      font-size: 14px; color: var(--charcoal-600); line-height: 1.55;
+      flex-grow: 1; margin-bottom: var(--space-5);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .membre-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .tag {
+      display: inline-block;
+      background: var(--neutral-100);
+      color: var(--charcoal-600);
+      border-radius: var(--radius-sm);
+      padding: 3px 9px;
+      font-size: 12px; font-weight: 500;
+      transition: background 150ms;
+    }
+    .tag:hover { background: var(--rose-50); color: var(--rose-700); }
+
+    /* ============================================================
+       OPPORTUNITÉS
+    ============================================================ */
+    .opportunites { background: var(--neutral-50); }
+    .section-action {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: var(--space-12);
+    }
+    .opps-list { display: flex; flex-direction: column; gap: var(--space-4); }
+
+    .opp-card {
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-1);
+      display: flex; align-items: center; gap: var(--space-6);
+      cursor: pointer;
+      transition: box-shadow 200ms, border-color 200ms, border-left-color 200ms;
+      border-left: 3px solid transparent;
+    }
+    .opp-card:hover {
+      box-shadow: var(--shadow-2);
+      border-color: var(--rose-200);
+      border-left-color: var(--rose-500);
+    }
+    .opp-card__badge-wrap { flex-shrink: 0; }
+    .opp-card__content { flex: 1; min-width: 0; }
+    .opp-card__title {
+      font-family: var(--font-display);
+      font-size: 16px; font-weight: 600; color: var(--charcoal-900);
+      margin-bottom: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .opp-card__org { font-size: 13px; color: var(--charcoal-400); margin-bottom: var(--space-3); }
+    .opp-card__meta {
+      display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4);
+      font-size: 12px; color: var(--charcoal-400);
+    }
+    .opp-card__meta-item { display: flex; align-items: center; gap: 4px; }
+    .opp-card__deadline { color: var(--warning-500); font-weight: 500; }
+    .opp-card__deadline--urgent { color: var(--error-500); }
+    .opp-card__tags { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+    .opp-card__arrow {
+      flex-shrink: 0; color: var(--charcoal-200);
+      font-size: 18px; transition: color 150ms, transform 150ms;
+    }
+    .opp-card:hover .opp-card__arrow { color: var(--rose-500); transform: translateX(3px); }
+
+    /* ============================================================
+       ÉVÉNEMENT VEDETTE
+    ============================================================ */
+    .evenement { background: var(--neutral-0); }
+    .evenement__inner {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: var(--space-16);
+      align-items: center;
+    }
+    .evenement__visual {
+      background: var(--charcoal-800);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .evenement__visual-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--charcoal-800) 0%, #2a2920 50%, #1a1912 100%);
+    }
+    .evenement__visual-content {
+      position: relative; z-index: 1;
+      text-align: center; padding: var(--space-8);
+    }
+    .evenement__visual-logo {
+      font-family: var(--font-display);
+      font-size: 32px; font-weight: 800;
+      color: var(--neutral-0);
+      margin-bottom: var(--space-4);
+    }
+    .evenement__visual-logo span { color: var(--rose-400); }
+    .evenement__visual-date {
+      font-size: 14px; color: rgba(255,255,255,0.6);
+    }
+    .evenement__badge { margin-bottom: var(--space-4); }
+    .evenement__title {
+      font-family: var(--font-display);
+      font-size: 32px; font-weight: 700;
+      color: var(--charcoal-900);
+      margin-bottom: var(--space-4);
+      line-height: 1.2;
+    }
+    .evenement__desc {
+      font-size: 16px; color: var(--charcoal-400);
+      line-height: 1.6; margin-bottom: var(--space-6);
+    }
+    .evenement__infos {
+      display: flex; flex-direction: column; gap: var(--space-3);
+      margin-bottom: var(--space-8);
+    }
+    .evenement__info-item {
+      display: flex; align-items: center; gap: var(--space-3);
+      font-size: 14px; color: var(--charcoal-600);
+    }
+    .evenement__info-icon {
+      width: 32px; height: 32px;
+      background: var(--rose-50);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+
+    /* ============================================================
+       PARTENAIRES
+    ============================================================ */
+    .partenaires { background: var(--neutral-50); padding: var(--space-16) 0; }
+    .partenaires__title {
+      text-align: center;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--charcoal-200);
+      margin-bottom: var(--space-10);
+    }
+    .partenaires__logos {
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: var(--space-10);
+    }
+    .partenaire-logo {
+      display: flex; align-items: center; justify-content: center;
+      height: 40px; opacity: 0.5;
+      transition: opacity 200ms;
+      cursor: pointer;
+    }
+    .partenaire-logo:hover { opacity: 0.8; }
+    .partenaire-logo__text {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 700;
+      color: var(--charcoal-800);
+      letter-spacing: -0.01em;
+    }
+
+    /* ============================================================
+       CTA FINAL
+    ============================================================ */
+    .cta-final {
+      background: var(--charcoal-900);
+      padding: var(--space-24) 0;
+      position: relative; overflow: hidden;
+    }
+    .cta-final::before {
+      content: '';
+      position: absolute; top: -100px; right: -50px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(250,120,148,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-final__inner { text-align: center; position: relative; z-index: 1; }
+    .cta-final__eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--rose-400);
+      margin-bottom: var(--space-4);
+    }
+    .cta-final__title {
+      font-family: var(--font-display);
+      font-size: 40px; font-weight: 800;
+      color: var(--neutral-0);
+      letter-spacing: -0.02em; line-height: 1.1;
+      margin-bottom: var(--space-5);
+    }
+    .cta-final__title span { color: var(--rose-400); }
+    .cta-final__subtitle {
+      font-size: 17px; color: rgba(255,255,255,0.55);
+      max-width: 500px; margin: 0 auto var(--space-10);
+      line-height: 1.6;
+    }
+    .cta-final__actions { display: flex; align-items: center; justify-content: center; gap: var(--space-4); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--charcoal-800);
+      padding: var(--space-16) 0 var(--space-8);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--space-10);
+      margin-bottom: var(--space-12);
+    }
+    .footer__logo {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 800;
+      color: var(--neutral-0);
+      margin-bottom: var(--space-4);
+    }
+    .footer__logo span { color: var(--rose-400); }
+    .footer__desc {
+      font-size: 14px; color: rgba(255,255,255,0.45);
+      line-height: 1.6; max-width: 280px;
+      margin-bottom: var(--space-6);
+    }
+    .footer__social { display: flex; gap: var(--space-3); }
+    .footer__social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; color: rgba(255,255,255,0.5);
+      transition: background 150ms, color 150ms;
+    }
+    .footer__social-link:hover { background: var(--rose-500); color: var(--neutral-0); }
+    .footer__col-title {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: rgba(255,255,255,0.3);
+      margin-bottom: var(--space-5);
+    }
+    .footer__links { display: flex; flex-direction: column; gap: var(--space-3); }
+    .footer__link {
+      font-size: 14px; color: rgba(255,255,255,0.55);
+      transition: color 150ms;
+    }
+    .footer__link:hover { color: var(--neutral-0); }
+    .footer__bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px; color: rgba(255,255,255,0.3);
+    }
+    .footer__bottom-links { display: flex; gap: var(--space-5); }
+    .footer__bottom-link { color: rgba(255,255,255,0.3); transition: color 150ms; }
+    .footer__bottom-link:hover { color: rgba(255,255,255,0.6); }
+
+    /* ============================================================
+       DIVIDER
+    ============================================================ */
+    .divider { height: 1px; background: var(--neutral-200); }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .container { padding: 0 var(--space-8); }
+      .hero__inner { grid-template-columns: 1fr; }
+      .hero__visual { display: none; }
+      .hero__float-badge { display: none; }
+      .hero { padding: var(--space-16) 0; }
+      .hero__subtitle { max-width: 100%; }
+      .evenement__inner { grid-template-columns: 1fr; }
+      .evenement__visual { order: -1; }
+      .footer__grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 var(--space-4); }
+      .display-2xl { font-size: 36px; }
+      .display-lg  { font-size: 28px; }
+      .section { padding: var(--space-12) 0; }
+      .section--lg { padding: var(--space-16) 0; }
+
+      /* Header */
+      .header__nav { display: none; }
+      .header__actions { display: none; }
+      .header__mobile-toggle { display: flex; }
+
+      /* Stats */
+      .stats__inner { grid-template-columns: 1fr; gap: var(--space-6); }
+
+      /* Pilliers */
+      .grid-3 { grid-template-columns: 1fr; }
+
+      /* Membres */
+      .membres-grid { grid-template-columns: 1fr; }
+
+      /* Opportunités */
+      .opp-card { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+      .opp-card__arrow { display: none; }
+      .opp-card__content { width: 100%; }
+      .opp-card__title { white-space: normal; }
+
+      /* CTA */
+      .cta-final__title { font-size: 28px; }
+      .cta-final__actions { flex-direction: column; align-items: stretch; }
+      .cta-final__actions .btn { text-align: center; }
+
+      /* Footer */
+      .footer__grid { grid-template-columns: 1fr; }
+      .footer__bottom { flex-direction: column; gap: var(--space-4); text-align: center; }
+      .footer__bottom-links { justify-content: center; }
+
+      /* Section action */
+      .section-action { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+
+      /* Partenaires */
+      .partenaires__logos { gap: var(--space-8); }
+
+      /* Hero actions */
+      .hero__actions { flex-direction: column; align-items: stretch; }
+      .hero__actions .btn { text-align: center; }
+    }
+
+    /* ============================================================
+       SCROLL REVEAL (animation légère)
+    ============================================================ */
+    .reveal {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header class="header">
+  <div class="container">
+    <div class="header__inner">
+
+      <!-- Logo -->
+      <a href="/" class="header__logo">
+        BWT<span class="header__logo-dot">.</span>
+      </a>
+
+      <!-- Navigation desktop -->
+      <nav class="header__nav" aria-label="Navigation principale">
+        <a href="#" class="header__nav-link header__nav-link--dropdown">Communauté</a>
+        <a href="#" class="header__nav-link">Opportunités</a>
+        <a href="#" class="header__nav-link">Événements</a>
+        <a href="#" class="header__nav-link">Actualités</a>
+      </nav>
+
+      <!-- Actions desktop -->
+      <div class="header__actions">
+        <a href="/connexion" class="btn btn--ghost btn--md">Connexion</a>
+        <a href="/rejoindre" class="btn btn--primary btn--md">Rejoindre BWT</a>
+      </div>
+
+      <!-- Toggle mobile -->
+      <button class="header__mobile-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation mobile -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile">
+  <a href="#" class="mobile-nav__link">Communauté</a>
+  <a href="#" class="mobile-nav__link">À propos</a>
+  <a href="#" class="mobile-nav__link">Nos membres</a>
+  <a href="#" class="mobile-nav__link">Partenaires</a>
+  <div class="mobile-nav__divider"></div>
+  <a href="#" class="mobile-nav__link">Opportunités</a>
+  <a href="#" class="mobile-nav__link">Événements</a>
+  <a href="#" class="mobile-nav__link">Actualités</a>
+  <div class="mobile-nav__divider"></div>
+  <div class="mobile-nav__actions">
+    <a href="/connexion" class="btn btn--ghost btn--lg" style="border: 1.5px solid var(--neutral-200);">Connexion</a>
+    <a href="/rejoindre" class="btn btn--primary btn--lg">Rejoindre BWT</a>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__inner">
+
+      <!-- Contenu texte -->
+      <div class="hero__content">
+        <div class="hero__eyebrow">
+          <span class="hero__eyebrow-dot"></span>
+          Communauté tech féminine · Bénin &amp; Afrique
+        </div>
+
+        <h1 class="display-2xl hero__title">
+          <span class="hero__title-line1">Beninese Women</span>
+          <span class="hero__title-accent">In Tech.</span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Visibilité, réseau et opportunités pour les femmes béninoises qui bâtissent l'avenir numérique de l'Afrique.
+        </p>
+
+        <div class="hero__actions">
+          <a href="/rejoindre" class="btn btn--primary btn--xl">
+            Rejoindre la communauté
+          </a>
+          <a href="/membres" class="btn btn--ghost btn--xl" style="color: var(--charcoal-600);">
+            Découvrir les membres →
+          </a>
+        </div>
+      </div>
+
+      <!-- Visuel (desktop uniquement) -->
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__photo hero__photo--tall" style="background: linear-gradient(145deg, var(--rose-100), var(--rose-200));">
+          <span style="font-size: 60px; opacity: 0.4;">👩🏾‍💻</span>
+        </div>
+        <div class="hero__photo hero__photo--short" style="background: linear-gradient(145deg, var(--charcoal-100), var(--charcoal-200));">
+          <span style="font-size: 40px; opacity: 0.4;">📐</span>
+        </div>
+        <div class="hero__photo hero__photo--short" style="background: linear-gradient(145deg, var(--rose-50), var(--rose-100));">
+          <span style="font-size: 40px; opacity: 0.4;">🚀</span>
+        </div>
+
+        <!-- Badge flottant -->
+        <div class="hero__float-badge">
+          <div class="hero__float-badge-icon">🌍</div>
+          <div class="hero__float-badge-text">
+            <strong>12 pays représentés</strong>
+            <span>dans la communauté BWT</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     STATISTIQUES
+============================================================ -->
+<section class="stats" aria-label="Chiffres clés BWT">
+  <div class="container">
+    <div class="stats__inner">
+
+      <div class="stats__item">
+        <div class="stats__number">248<span>+</span></div>
+        <div class="stats__label">Membres actives dans la communauté</div>
+      </div>
+
+      <div class="stats__item">
+        <div class="stats__number">12</div>
+        <div class="stats__label">Pays représentés en Afrique et au-delà</div>
+      </div>
+
+      <div class="stats__item">
+        <div class="stats__number">36<span>+</span></div>
+        <div class="stats__label">Événements et ateliers organisés</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     LES 3 PILIERS
+============================================================ -->
+<section class="section pilliers">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="section-header__overline">Notre mission</div>
+      <h2 class="display-lg section-header__title">Trois piliers, une vision</h2>
+      <p class="section-header__subtitle">
+        BWT agit à trois niveaux pour faire de chaque femme béninoise dans la tech une force visible, connectée et accompagnée.
+      </p>
+    </div>
+
+    <div class="grid-3">
+
+      <div class="pillier-card reveal">
+        <div class="pillier-card__icon">👁️</div>
+        <div class="pillier-card__title">Visibilité</div>
+        <p class="pillier-card__desc">
+          Mettre en lumière les parcours, les compétences et les réalisations des femmes béninoises dans la tech. Chaque membre mérite d'être vue.
+        </p>
+      </div>
+
+      <div class="pillier-card reveal" style="transition-delay: 100ms;">
+        <div class="pillier-card__icon">🤝</div>
+        <div class="pillier-card__title">Réseau</div>
+        <p class="pillier-card__desc">
+          Favoriser les connexions, les échanges, l'entraide et les collaborations. Ensemble, nos membres construisent un écosystème tech solide.
+        </p>
+      </div>
+
+      <div class="pillier-card reveal" style="transition-delay: 200ms;">
+        <div class="pillier-card__icon">✨</div>
+        <div class="pillier-card__title">Opportunités</div>
+        <p class="pillier-card__desc">
+          Faciliter l'accès aux formations, aux emplois, aux programmes et aux événements qui accélèrent les carrières et les projets.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     MEMBRES EN VEDETTE
+============================================================ -->
+<section class="section--lg membres-vedette">
+  <div class="container">
+
+    <div class="section-action">
+      <div>
+        <div class="section-header__overline" style="margin-bottom: var(--space-2);">La communauté</div>
+        <h2 class="display-lg" style="color: var(--charcoal-900);">Quelques membres BWT</h2>
+      </div>
+      <a href="/membres" class="btn btn--secondary btn--md">Voir toutes les membres</a>
+    </div>
+
+    <div class="membres-grid">
+
+      <!-- Membre 1 -->
+      <article class="membre-card reveal" tabindex="0" role="article" aria-label="Profil de Faridath Yéssinou">
+        <div class="membre-card__header">
+          <div class="membre-card__avatar" aria-hidden="true">FY</div>
+          <div>
+            <div class="membre-card__name">Faridath Yéssinou</div>
+            <div class="membre-card__title">Ingénieure Logiciel · Google</div>
+            <div class="membre-card__location">📍 Cotonou, Bénin</div>
+          </div>
+        </div>
+        <p class="membre-card__bio">
+          Passionnée par les systèmes distribués et l'IA appliquée. Je crois que la tech africaine doit être construite par des Africains, pour le monde entier.
+        </p>
+        <div class="membre-card__tags">
+          <span class="tag">Python</span>
+          <span class="tag">Cloud</span>
+          <span class="tag">ML</span>
+          <span class="badge badge--disponible">● Disponible</span>
+        </div>
+      </article>
+
+      <!-- Membre 2 -->
+      <article class="membre-card reveal" tabindex="0" role="article" aria-label="Profil de Aicha Orou-Yoro" style="transition-delay: 100ms;">
+        <div class="membre-card__header">
+          <div class="membre-card__avatar" style="background: var(--charcoal-100); color: var(--charcoal-600);" aria-hidden="true">AO</div>
+          <div>
+            <div class="membre-card__name">Aicha Orou-Yoro</div>
+            <div class="membre-card__title">UX Designer & Product Manager</div>
+            <div class="membre-card__location">📍 Abomey-Calavi, Bénin</div>
+          </div>
+        </div>
+        <p class="membre-card__bio">
+          Je conçois des expériences numériques pensées pour les usagers africains. Cofondatrice d'une startup EdTech, mentor pour les jeunes créatives de la région.
+        </p>
+        <div class="membre-card__tags">
+          <span class="tag">Figma</span>
+          <span class="tag">Design Systems</span>
+          <span class="tag">EdTech</span>
+        </div>
+      </article>
+
+      <!-- Membre 3 -->
+      <article class="membre-card reveal" tabindex="0" role="article" aria-label="Profil de Nadège Dansou" style="transition-delay: 200ms;">
+        <div class="membre-card__avatar" style="display: none;">ND</div>
+        <div class="membre-card__header">
+          <div class="membre-card__avatar" style="background: #EDE9FE; color: #5B21B6;" aria-hidden="true">ND</div>
+          <div>
+            <div class="membre-card__name">Nadège Dansou</div>
+            <div class="membre-card__title">Data Scientist · Freelance</div>
+            <div class="membre-card__location">📍 Porto-Novo, Bénin</div>
+          </div>
+        </div>
+        <p class="membre-card__bio">
+          Spécialisée en analyse de données pour les secteurs de la santé et de l'agriculture. Je mets la data au service des défis africains concrets.
+        </p>
+        <div class="membre-card__tags">
+          <span class="tag">R</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Data Viz</span>
+          <span class="badge badge--disponible">● Disponible</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     DERNIÈRES OPPORTUNITÉS
+============================================================ -->
+<section class="section opportunites">
+  <div class="container">
+
+    <div class="section-action">
+      <div>
+        <div class="section-header__overline" style="margin-bottom: var(--space-2);">Carrière &amp; formation</div>
+        <h2 class="display-lg" style="color: var(--charcoal-900);">Dernières opportunités</h2>
+      </div>
+      <a href="/opportunites" class="btn btn--secondary btn--md">Voir toutes les opportunités</a>
+    </div>
+
+    <div class="opps-list">
+
+      <!-- Opportunité 1 -->
+      <article class="opp-card reveal" tabindex="0" role="article" aria-label="Opportunité : Développeuse Backend">
+        <div class="opp-card__badge-wrap">
+          <span class="badge badge--emploi">Emploi</span>
+        </div>
+        <div class="opp-card__content">
+          <div class="opp-card__title">Développeuse Backend — Fintech Africaine</div>
+          <div class="opp-card__org">Orange Digital Center · Cotonou, Bénin</div>
+          <div class="opp-card__meta">
+            <span class="opp-card__meta-item">📍 Présentiel · Cotonou</span>
+            <span class="opp-card__meta-item opp-card__deadline">⏰ J-14 — 15 Jan 2027</span>
+          </div>
+        </div>
+        <div class="opp-card__tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">API REST</span>
+        </div>
+        <div class="opp-card__arrow">→</div>
+      </article>
+
+      <!-- Opportunité 2 -->
+      <article class="opp-card reveal" tabindex="0" role="article" aria-label="Opportunité : Bourse Women in AI" style="transition-delay: 80ms;">
+        <div class="opp-card__badge-wrap">
+          <span class="badge badge--bourse">Bourse</span>
+        </div>
+        <div class="opp-card__content">
+          <div class="opp-card__title">Programme Women in AI — Bourse de recherche 2027</div>
+          <div class="opp-card__org">African Institute for Mathematical Sciences (AIMS)</div>
+          <div class="opp-card__meta">
+            <span class="opp-card__meta-item">🌍 International · Remote</span>
+            <span class="opp-card__meta-item">⏰ 28 Fév 2027</span>
+          </div>
+        </div>
+        <div class="opp-card__tags">
+          <span class="tag">IA / ML</span>
+          <span class="tag">Recherche</span>
+          <span class="tag">Financement</span>
+        </div>
+        <div class="opp-card__arrow">→</div>
+      </article>
+
+      <!-- Opportunité 3 -->
+      <article class="opp-card reveal" tabindex="0" role="article" aria-label="Opportunité : Formation Cybersécurité" style="transition-delay: 160ms;">
+        <div class="opp-card__badge-wrap">
+          <span class="badge badge--formation">Formation</span>
+        </div>
+        <div class="opp-card__content">
+          <div class="opp-card__title">Bootcamp Cybersécurité — Femmes dans la Tech</div>
+          <div class="opp-card__org">Ashesi University · Partenariat BWT</div>
+          <div class="opp-card__meta">
+            <span class="opp-card__meta-item">🌍 En ligne · Afrique francophone</span>
+            <span class="opp-card__meta-item opp-card__deadline opp-card__deadline--urgent">⏰ J-5 — 6 Jan 2027</span>
+          </div>
+        </div>
+        <div class="opp-card__tags">
+          <span class="tag">Sécurité</span>
+          <span class="tag">Réseaux</span>
+          <span class="tag">Gratuit</span>
+        </div>
+        <div class="opp-card__arrow">→</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ÉVÉNEMENT VEDETTE
+============================================================ -->
+<section class="section evenement">
+  <div class="container">
+    <div class="evenement__inner">
+
+      <!-- Visuel -->
+      <div class="evenement__visual" aria-hidden="true">
+        <div class="evenement__visual-bg"></div>
+        <div class="evenement__visual-content">
+          <div class="evenement__visual-logo">BWT<span>.</span></div>
+          <div style="display: inline-block; padding: 6px 16px; background: var(--rose-500); border-radius: var(--radius-full); font-size: 13px; font-weight: 600; color: white; margin-bottom: 16px;">
+            Summit 2027
+          </div>
+          <div class="evenement__visual-date">22 Février 2027 · Cotonou</div>
+        </div>
+      </div>
+
+      <!-- Contenu -->
+      <div class="evenement__content">
+        <div class="evenement__badge">
+          <span class="badge badge--online">En ligne &amp; Présentiel</span>
+        </div>
+
+        <h2 class="evenement__title">BWT Summit 2027</h2>
+        <p class="evenement__desc">
+          Le rendez-vous annuel de la communauté BWT. Conférences, ateliers, networking et remise de distinctions pour les femmes qui font bouger la tech au Bénin.
+        </p>
+
+        <div class="evenement__infos">
+          <div class="evenement__info-item">
+            <span class="evenement__info-icon">📅</span>
+            <span>22 Février 2027 · 09h00 – 18h00 (GMT+1)</span>
+          </div>
+          <div class="evenement__info-item">
+            <span class="evenement__info-icon">📍</span>
+            <span>Centre de Conférences International de Cotonou + diffusion en ligne</span>
+          </div>
+          <div class="evenement__info-item">
+            <span class="evenement__info-icon">🎟️</span>
+            <span>Entrée gratuite pour les membres BWT · Places limitées</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+          <a href="#" class="btn btn--primary btn--lg">S'inscrire à l'événement</a>
+          <a href="#" class="btn btn--ghost btn--lg">En savoir plus</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PARTENAIRES
+============================================================ -->
+<section class="partenaires">
+  <div class="container">
+    <div class="partenaires__title">Ils nous font confiance</div>
+    <div class="partenaires__logos">
+      <div class="partenaire-logo"><span class="partenaire-logo__text">Orange DC</span></div>
+      <div class="partenaire-logo"><span class="partenaire-logo__text">AIMS Africa</span></div>
+      <div class="partenaire-logo"><span class="partenaire-logo__text">Google.org</span></div>
+      <div class="partenaire-logo"><span class="partenaire-logo__text">AfricaTech</span></div>
+      <div class="partenaire-logo"><span class="partenaire-logo__text">UNESCO</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CTA FINAL
+============================================================ -->
+<section class="cta-final">
+  <div class="container">
+    <div class="cta-final__inner">
+      <div class="cta-final__eyebrow">Rejoindre BWT</div>
+      <h2 class="cta-final__title">
+        Prête à rejoindre<br>
+        la communauté <span>BWT</span> ?
+      </h2>
+      <p class="cta-final__subtitle">
+        Rejoignez 248 femmes béninoises qui construisent, apprennent et grandissent ensemble dans la tech.
+      </p>
+      <div class="cta-final__actions">
+        <a href="/rejoindre/candidature" class="btn btn--primary btn--xl">
+          Soumettre ma candidature
+        </a>
+        <a href="/a-propos" class="btn btn--xl" style="color: rgba(255,255,255,0.65); border: 1.5px solid rgba(255,255,255,0.15);">
+          En savoir plus sur BWT
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+
+      <!-- Col 1 : marque -->
+      <div>
+        <div class="footer__logo">BWT<span>.</span></div>
+        <p class="footer__desc">
+          Beninese Women In Tech — Visibilité, réseau et opportunités pour les femmes béninoises dans la technologie.
+        </p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="LinkedIn BWT">in</a>
+          <a href="#" class="footer__social-link" aria-label="Twitter BWT">𝕏</a>
+          <a href="#" class="footer__social-link" aria-label="Instagram BWT">◎</a>
+        </div>
+      </div>
+
+      <!-- Col 2 : Communauté -->
+      <div>
+        <div class="footer__col-title">Communauté</div>
+        <div class="footer__links">
+          <a href="#" class="footer__link">À propos de BWT</a>
+          <a href="#" class="footer__link">Notre équipe</a>
+          <a href="#" class="footer__link">Nos membres</a>
+          <a href="#" class="footer__link">Nos partenaires</a>
+          <a href="#" class="footer__link">Rejoindre BWT</a>
+        </div>
+      </div>
+
+      <!-- Col 3 : Ressources -->
+      <div>
+        <div class="footer__col-title">Ressources</div>
+        <div class="footer__links">
+          <a href="#" class="footer__link">Opportunités</a>
+          <a href="#" class="footer__link">Événements</a>
+          <a href="#" class="footer__link">Actualités</a>
+          <a href="#" class="footer__link">Contact</a>
+        </div>
+      </div>
+
+      <!-- Col 4 : Compte -->
+      <div>
+        <div class="footer__col-title">Mon compte</div>
+        <div class="footer__links">
+          <a href="#" class="footer__link">Connexion</a>
+          <a href="#" class="footer__link">Mon profil</a>
+          <a href="#" class="footer__link">Mes opportunités</a>
+          <a href="#" class="footer__link">Paramètres</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="footer__bottom">
+      <span>© 2027 Beninese Women In Tech. Tous droits réservés.</span>
+      <div class="footer__bottom-links">
+        <a href="#" class="footer__bottom-link">Mentions légales</a>
+        <a href="#" class="footer__bottom-link">Confidentialité</a>
+        <a href="#" class="footer__bottom-link">CGU</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script>
+  // --- Menu mobile ---
+  const toggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  let isOpen = false;
+
+  toggle.addEventListener('click', () => {
+    isOpen = !isOpen;
+    mobileNav.classList.toggle('is-open', isOpen);
+    toggle.setAttribute('aria-expanded', isOpen);
+    toggle.textContent = isOpen ? '✕' : '☰';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Fermer au clic sur un lien
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      isOpen = false;
+      mobileNav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', false);
+      toggle.textContent = '☰';
+      document.body.style.overflow = '';
+    });
+  });
+
+  // --- Scroll reveal (progressive enhancement) ---
+  if ('IntersectionObserver' in window) {
+    const reveals = document.querySelectorAll('.reveal');
+    reveals.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+  }
+
+  // --- Header border au scroll ---
+  const header = document.querySelector('.header');
+  window.addEventListener('scroll', () => {
+    header.style.borderBottomColor = window.scrollY > 10
+      ? 'var(--neutral-200)'
+      : 'transparent';
+  }, { passive: true });
+</script>
+
+</body>
+</html>
